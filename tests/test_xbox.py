@@ -1,4 +1,4 @@
-"""Xbox controller layer: XInput poller events, Xbox Hub routing and actions (Windows calls mocked)."""
+"""Xbox controller layer: XInput poller events, Quick menu routing and actions (Windows calls mocked)."""
 
 from __future__ import annotations
 

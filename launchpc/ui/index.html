@@ -462,7 +462,7 @@
   .power p { font-size: 18px; color: #cfd6e6; margin: 0 6px 18px; line-height: 1.5; }
   @keyframes blink { 50% { opacity: 0; } }
 
-  /* ---------- Xbox Hub ---------- */
+  /* ---------- Quick menu ---------- */
   .hub { width: min(1000px, 95vw); padding: 0; }
   .hub-head { display: flex; align-items: center; gap: 16px; padding: 20px 26px; border-bottom: 1px solid var(--edge);
               background: linear-gradient(90deg, rgba(16,124,16,.22), rgba(123,92,255,.12)); }
@@ -708,7 +708,7 @@
 <div id="bp-letter"></div>
 <div id="osk" class="sheet-wrap" role="dialog" aria-label="Search"><div class="sheet osk"><div id="osk-field"></div><div class="osk-keys" id="osk-keys"></div><div class="osk-count" id="osk-count"></div></div></div>
 <div id="power" class="sheet-wrap" role="dialog" aria-label="Menu"><div class="sheet power" id="power-body"></div></div>
-<div id="hub" class="sheet-wrap" role="dialog" aria-label="Xbox Hub"><div class="sheet hub" id="hub-body"></div></div>
+<div id="hub" class="sheet-wrap" role="dialog" aria-label="Quick menu"><div class="sheet hub" id="hub-body"></div></div>
 <div id="settings" class="sheet-wrap" role="dialog" aria-label="Backup settings"><div class="sheet settings-sheet" id="settings-body"></div></div>
 <div id="health" class="sheet-wrap" role="dialog" aria-label="Library health"><div class="sheet health-sheet" id="health-body"></div></div>
 <div id="sweep" class="sheet-wrap" role="dialog" aria-label="Find save folders"><div class="sheet sweep-sheet" id="sweep-body"></div></div>
@@ -1203,7 +1203,7 @@ function commands() {
     out.push({ ico: "ⓘ", label: g.info_source ? "Refresh game info" : "Get game info and art", run: () => fetchInfo(g.id) });
     out.push({ ico: "←", label: "Back to library", k: "Esc", run: closeDetail });
   }
-  out.push({ ico: "⊞", label: "Xbox Hub", k: "F9", run: () => openHub() });
+  out.push({ ico: "⊞", label: "Quick menu", k: "F9", run: () => openHub() });
   out.push({ ico: "＋", label: "Add a game folder…", run: openAdd });
   const rumbleOn = !!(state.prefs && state.prefs.rumble);
   out.push({ ico: "〰", label: `Controller rumble: ${rumbleOn ? "on (turn off)" : "off (turn on)"}`, run: async () => { state.prefs = await api().set_pref("rumble", !rumbleOn); } });
@@ -1421,7 +1421,7 @@ document.addEventListener("keydown", (e) => {
 // View toggles Couch mode. Desktop: Y command palette, Start play, LB/RB shelves.
 // Couch mode: Y search (on-screen keyboard), Menu power menu, LB/RB tabs, LT/RT letter jump.
 // With sections, LB/RB switch sections in Couch mode (the tabs are one D-pad press up); [ and ] on the keyboard.
-// Xbox button (read by the XInput thread in Python) or View + Menu held 1.5 s: the Xbox Hub.
+// Xbox button (read by the XInput thread in Python) or View + Menu held 1.5 s: the Quick menu.
 // View alone toggles Couch mode on release; the right stick scrolls; triggers page (desktop).
 const padState = { dir: null, next: 0, prev: [] };
 function padLoop(t) {
@@ -2086,7 +2086,7 @@ function renderPower() {
   renderHints();
 }
 
-/* ---------------------------------------------------------------- Xbox Hub (Xbox button, or View + Menu held) */
+/* ---------------------------------------------------------------- Quick menu (Xbox button, or View + Menu held) */
 
 const hub = { open: false, state: null, back: null, confirm: false, timer: 0, busy: "" };
 

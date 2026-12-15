@@ -68,7 +68,7 @@ class Api:
         self._files = health.Job()
         self._tray = None  # tray.TrayIcon while a game runs
         self._poller = None  # xinput.Poller once the window is up
-        self._frozen: set[str] = set()  # game ids frozen from the Xbox Hub
+        self._frozen: set[str] = set()  # game ids frozen from the Quick menu
         self._hub_open = False
         self._cached: tuple[int, Library] | None = None  # (library.json mtime, parsed library)
         self._lock = threading.Lock()
@@ -728,7 +728,7 @@ class Api:
     def files_job_cancel(self) -> dict:
         return self._files.cancel()
 
-    # ------------------------------------------------------------ Xbox Hub and controllers
+    # ------------------------------------------------------------ Quick menu and controllers
 
     def start_controllers(self) -> None:
         """Read Xbox controllers natively (works while minimised or behind a game)."""

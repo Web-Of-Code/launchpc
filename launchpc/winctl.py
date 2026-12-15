@@ -1,4 +1,4 @@
-"""Windows and processes for the Xbox Hub: bring LaunchPC or a game to the front, send the game an
+"""Windows and processes for the Quick menu: bring LaunchPC or a game to the front, send the game an
 Esc key (its own pause menu), freeze and unfreeze a game, find a game's main window.
 
 Bringing a window forward from the background uses AttachThreadInput to the current foreground
