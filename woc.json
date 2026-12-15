@@ -1,0 +1,10 @@
+{
+  "name": "LaunchPC",
+  "tagline": "A portable, offline library for your own DRM-free PC games.",
+  "platform": "Windows",
+  "stack": "Python 3.10, pywebview, PyInstaller",
+  "licence": "MIT",
+  "beta": false,
+  "group": null,
+  "site": "https://github.com/Web-Of-Code"
+}
